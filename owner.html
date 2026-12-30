@@ -1,0 +1,155 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>사주의집 대표·개발팀용 보고서 관리</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f3;color:#172e29;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif}main{width:min(950px,94%);margin:25px auto}header,section{border:1px solid #ceded7;border-radius:16px;margin-bottom:14px;padding:clamp(15px,3vw,24px);background:white}header{background:#173a31;color:white}h1,h2{margin:.1em 0 .45em}h1{font-size:clamp(1.7rem,6vw,2.8rem)}a{color:#135b40}nav a{color:#e1f7e9;margin-right:15px}.note{color:#4c665e}.badge{font-size:.78em;background:#e5f2eb;border-radius:10px;padding:2px 8px;margin-left:5px}.row{padding:8px 0;border-bottom:1px solid #e4ece8}.row:last-child{border-bottom:0}.row a{font-weight:650}.row small{display:block;color:#4c665e}[hidden]{display:none!important}.row{position:relative;padding-right:155px}.actions{position:absolute;right:0;top:8px;display:flex;gap:6px}button{cursor:pointer;background:white;border:1px solid #adc6bc;border-radius:7px;color:#174737;font:inherit;font-size:.84rem;padding:.28em .58em}button:hover{background:#e8f3ec}summary{cursor:pointer;font-weight:700}#hidden-reports li{margin:.4em 0}#report-notice:empty{display:none}#report-notice{margin:.5em 0;color:#405d54}.archive{background:#fff;border:1px solid #ceded7;border-radius:12px;padding:12px 16px;margin:12px 0}@media(max-width:540px){.row{padding-right:0}.actions{position:static;margin-top:5px}}</style></head><body><main><header><h1>사주의집 대표·개발팀용 보고서 관리</h1><nav><a href="progress.html">카톡 공유용 업데이트</a></nav></header><section><h2>이 PC의 목차 불러오기</h2><label for="report-file">보고서-목차.html 선택</label> <input id="report-file" type="file" accept=".html,.htm,text/html"><p class="note">선택한 파일은 현재 화면에서만 읽습니다. 확인·숨김 상태는 이 브라우저에 저장됩니다. 로컬 원본은 PC의 기존 목차에서 열어 주세요.</p></section><details id="hidden-reports" class="archive"><summary>숨긴 보고서 0건</summary><ul></ul></details><p id="report-notice" role="status"></p><div id="report-list"></div></main><script>(() => {
+  const workspace = document.querySelector("#report-list") ?? document.querySelector("main");
+  const mode = document.querySelector("#report-file");
+  const hidden = document.querySelector("#hidden-reports");
+  const hiddenList = hidden.querySelector("ul");
+  const note = document.querySelector("#report-notice");
+  const key = "sajujip-report-visibility-v1";
+  let rows = [];
+  let state = {};
+  try {
+    state = JSON.parse(localStorage.getItem(key) || "{}") || {};
+  } catch {}
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function button(label, action) {
+    const element = document.createElement("button");
+    element.type = "button";
+    element.textContent = label;
+    element.addEventListener("click", action);
+    return element;
+  }
+  function render() {
+    hiddenList.replaceChildren();
+    for (const row of rows) row.element.hidden = Boolean(state[row.id]);
+    const archived = [...new Map(rows.filter(row => state[row.id]).map(row => [row.id, row])).values()];
+    for (const row of archived) {
+      const entry = document.createElement("li");
+      entry.append(document.createTextNode(row.title + " · " + state[row.id] + " "),
+        button("복원", () => update(row.id, null, row.title)));
+      hiddenList.append(entry);
+    }
+    hidden.querySelector("summary").textContent = "숨긴 보고서 " + archived.length + "건";
+    for (const section of workspace.querySelectorAll("section[data-managed]")) {
+      const list = [...section.querySelectorAll(".row")];
+      section.hidden = list.length > 0 && list.every(row => row.hidden);
+    }
+  }
+  function update(id, value, title) {
+    if (value) state[id] = value;
+    else delete state[id];
+    const stored = save();
+    render();
+    note.textContent = stored ? title + (value ? " · 목록에서 숨겼습니다." : " · 목록에 복원했습니다.")
+      : "브라우저 저장이 꺼져 있습니다. 이번 화면에만 반영했습니다.";
+  }
+  function withControls(element, href, title) {
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    const id = href.startsWith("#") ? href : href.replace(/^\.\//, "");
+    if (!mode) {
+      actions.append(button("✓ 확인", () => update(id, "확인", title)),
+        button("숨기기", () => update(id, "숨김", title)));
+      element.append(actions);
+      rows.push({element, id, title});
+      return;
+    }
+    return addHosted();
+    async function addHosted() {
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id));
+      const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, "0")).join("");
+      actions.append(button("✓ 확인", () => update(digest, "확인", title)),
+        button("숨기기", () => update(digest, "숨김", title)));
+      element.append(actions);
+      return {element, id:digest, title};
+    }
+  }
+  if (!mode) {
+    for (const section of workspace.querySelectorAll("section")) {
+      if (!section.querySelector(".row")) continue;
+      section.dataset.managed = "";
+      for (const element of section.querySelectorAll(".row")) {
+        const link = element.querySelector("a[href]");
+        if (link) withControls(element, link.getAttribute("href"), link.textContent.trim());
+      }
+    }
+    render();
+    return;
+  }
+  mode.addEventListener("change", async () => {
+    const file = mode.files[0];
+    if (!file) return;
+    if (file.size > 2_000_000) {
+      note.textContent = "보고서 목차 HTML 파일을 선택해 주세요.";
+      return;
+    }
+    try {
+      const template = document.createElement("template");
+      template.innerHTML = await file.text();
+      if (!template.content.querySelector("h1")?.textContent.includes("사주의집 보고서 목차") ||
+          !template.content.querySelector("section .row a[href]")) {
+        note.textContent = "사주의집 보고서 목차 HTML 파일을 선택해 주세요.";
+        return;
+      }
+      const sections = document.createDocumentFragment();
+      const pending = [];
+      for (const source of template.content.querySelectorAll("section[id]")) {
+        const section = document.createElement("section");
+        section.id = "import-" + source.id;
+        section.dataset.managed = "";
+        const heading = document.createElement("h2");
+        heading.textContent = source.querySelector("h2")?.textContent ?? "보고서";
+        section.append(heading);
+        for (const original of source.querySelectorAll(".row")) {
+          const link = original.querySelector("a[href]");
+          if (!link) continue;
+          const href = link.getAttribute("href").trim();
+          const title = link.textContent.trim();
+          const element = document.createElement("div");
+          element.className = "row";
+          const name = document.createElement("strong");
+          name.textContent = title;
+          if (href.startsWith("#") && template.content.querySelectorAll("section[id]").length) {
+            const anchor = document.createElement("a");
+            anchor.href = "#import-" + href.slice(1);
+            anchor.append(name);
+            element.append(anchor);
+          } else if (/^https:\/\/devyeop\.github\.io\/sajujip-marketing-status\//i.test(href)) {
+            const anchor = document.createElement("a");
+            anchor.href = href;
+            anchor.append(name);
+            element.append(anchor);
+          } else {
+            element.append(name);
+            const label = document.createElement("small");
+            label.textContent = "원본은 PC의 보고서 목차에서 열기";
+            element.append(label);
+          }
+          const description = original.querySelector("small")?.textContent;
+          if (description) {
+            const copy = document.createElement("small");
+            copy.textContent = description;
+            element.append(copy);
+          }
+          pending.push(withControls(element, href, title));
+          section.append(element);
+        }
+        sections.append(section);
+      }
+      const imported = await Promise.all(pending);
+      workspace.replaceChildren(sections);
+      rows = imported;
+      render();
+      note.textContent = rows.length + "개 항목을 불러왔습니다.";
+    } catch {
+      note.textContent = "목차를 열지 못했습니다. 파일을 다시 선택해 주세요.";
+    }
+  });
+})();</script></body></html>
