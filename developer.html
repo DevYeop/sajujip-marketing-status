@@ -1,0 +1,57 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>사주의집 개발팀용 진척 보고서</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f0f4f3;color:#172e29;font:16px/1.65 system-ui,"Malgun Gothic",sans-serif}main{width:min(920px,94%);margin:24px auto 42px}header,section{border:1px solid #ceded7;border-radius:14px;margin-bottom:14px;padding:clamp(16px,3vw,26px);background:#fff}header{background:#173a31;color:white}h1,h2{margin:.05em 0 .45em;line-height:1.3}h1{font-size:clamp(1.8rem,6vw,2.9rem)}h2{font-size:1.3rem}p{margin:.5em 0}a{color:#135b40}a:focus-visible{outline:2px solid #907025;outline-offset:3px}nav{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:14px}nav a{color:#e1f7e9}img{display:block;max-width:100%;height:auto;border:1px solid #d6e2d9;border-radius:8px}figure{margin:12px 0}figcaption,footer{color:#4c665e;font-size:.9rem}.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:650px){.shots{grid-template-columns:1fr}}.date{font-size:.9rem;color:#d5ede3}.shots img{width:100%;max-height:460px;object-fit:contain;background:#f3f6f4}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chart,.diagram-card{padding:14px 16px;border:1px solid #d8e3dc;border-radius:12px;background:#f7faf8}.chart figcaption,.diagram-card figcaption{font-weight:700;color:#1e4034;margin-bottom:7px}.measure{display:grid;grid-template-columns:minmax(0,1fr) 1fr 2.3ch;align-items:center;gap:8px;margin:.25em 0}.measure meter{width:100%;height:12px}.diagram-stage{overflow:auto}.diagram-stage svg{display:block;margin:4px auto;min-width:250px;height:auto}.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:left;padding:8px;border-bottom:1px solid #dce7e0;vertical-align:top}thead{background:#eef4f0}@media(max-width:640px){.split{grid-template-columns:1fr}th,td{padding:6px}.measure{font-size:.94rem}}</style></head><body><main><header><p class="date">2026년 12월 30일 · 18:45 기준</p><h1>사주의집 개발팀용 진척 보고서</h1><p>운영에서 확인한 결과, 검수 중인 변경, 다음 판단을 주제별로 정리했습니다.</p><nav aria-label="보고서 목차"><a href="#status">상태 한눈에 보기</a><a href="#purchase">결제</a><a href="#measurement">광고 측정</a><a href="#inquiries">문의</a><a href="#templates">템플릿</a><a href="#release">배포 판단</a><a href="owner.html">대표용 전체 목차</a><a href="progress.html">비개발자용</a></nav></header>
+<section id="status"><h2>상태 한눈에 보기</h2><table><thead><tr><th scope="col">주제</th><th scope="col">확인한 범위</th><th scope="col">다음 확인</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#purchase">결제</a></th><td>회원·비회원에서 네이버 로그인 화면까지</td><td>결제창 복귀 후 재시도 검수</td></tr>
+<tr><th scope="row"><a href="#measurement">광고 측정</a></th><td>운영 구매 버튼 신호 전송·수신 대조</td><td>일반 회원 로그인 신호 운영 수신</td></tr>
+<tr><th scope="row"><a href="#inquiries">문의</a></th><td>67건 중 해결 32건, 미답변 1건</td><td>사람 검토와 AI 해결 분류 개발</td></tr>
+<tr><th scope="row"><a href="#templates">템플릿</a></th><td>30종·120개 버전 인벤토리 확인</td><td>디자이너 피드백 견본 재검수</td></tr>
+<tr><th scope="row"><a href="#release">결과 화면</a></th><td>구형 사파리 엔진의 오행 표 고침·검수</td><td>운영 배포 및 실제 환경 확인</td></tr></tbody></table></section>
+<section id="purchase"><h2>결제 · 결과 보기</h2><figure class="diagram-card"><figcaption>결제 경로와 확인 범위</figcaption><pre class="diagram" hidden>flowchart LR
+ A["상품 상세"] --> B["결제 수단 선택"]
+ B --> C["신용·체크카드"]
+ B --> D["네이버페이"]
+ D --> E["네이버 로그인 확인"]
+ E -.-> F["본 검증에서 승인하지 않음"]</pre><p class="fallback">상품 상세 → 카드 또는 네이버페이 선택 → 네이버 로그인 화면까지 확인했습니다.</p></figure><div class="shots"><figure class="shot"><a href="progress-assets/checkout-live.png"><img src="progress-assets/checkout-live.png" alt="운영 비회원 결제 화면 · 시험 상품" loading="lazy"></a><figcaption>운영 비회원 결제 화면 · 시험 상품</figcaption></figure><figure class="shot"><a href="progress-assets/naver-login-live.png"><img src="progress-assets/naver-login-live.png" alt="운영에서 넘어간 네이버 로그인 화면 · 승인 전" loading="lazy"></a><figcaption>운영에서 넘어간 네이버 로그인 화면 · 승인 전</figcaption></figure></div><p>결제창 복귀 후 재시도 단계를 줄이는 고침은 별도 검수 단계입니다. 비회원 결과를 회원 보관함에 저장하고 열람 기간을 늘리는 안도 운영 적용 전입니다.</p></section>
+<section id="measurement"><h2>광고 측정</h2><figure class="diagram-card"><figcaption>운영 Meta 신호의 검증 경로</figcaption><pre class="diagram" hidden>flowchart TD
+ A["구매 버튼 클릭"] --> B["AddToCart 전송 확인"]
+ B --> C["Meta 수신 시각과 건수 대조"]
+ D["일반 회원 로그인"] --> E["CheckoutLoginComplete 운영 검증 대기"]
+ F["배포 전 시험"] --> G["두 이벤트 각 1건 실제 수신"]</pre><p class="fallback">AddToCart는 운영 전송과 이벤트 관리자 수신을 대조했습니다. CheckoutLoginComplete는 배포 전 시험만 수신을 확인했습니다.</p></figure><div class="split"><figure class="chart"><figcaption>운영 시험에서 확인한 방문 횟수</figcaption><div class="measure"><span>시험 전</span><meter min="0" max="6" value="5" aria-label="시험 전 5"></meter><strong>5</strong></div><div class="measure"><span>시험 후</span><meter min="0" max="6" value="6" aria-label="시험 후 6"></meter><strong>6</strong></div></figure><figure class="chart"><figcaption>운영 시험에서 확인한 구매 클릭</figcaption><div class="measure"><span>시험 전</span><meter min="0" max="3" value="2" aria-label="시험 전 2"></meter><strong>2</strong></div><div class="measure"><span>시험 후</span><meter min="0" max="3" value="3" aria-label="시험 후 3"></meter><strong>3</strong></div></figure></div>
+<p>상품을 한 번 열고 구매 버튼을 한 번 눌렀습니다. 공개 화면은 클릭 횟수가 3회 미만이면 정확한 수를 숨깁니다.</p>
+<figure class="shot"><a href="progress-assets/meta-receipt-live.png"><img src="progress-assets/meta-receipt-live.png" alt="Meta 이벤트 관리자 · AddToCart 2건은 배포 전 시험 1건과 운영 시험 1건" loading="lazy"></a><figcaption>Meta 이벤트 관리자 · AddToCart 2건은 배포 전 시험 1건과 운영 시험 1건</figcaption></figure></section>
+<section id="inquiries"><h2>문의 처리</h2><figure class="chart"><figcaption>18:45 조회 · 전체 67건</figcaption><div class="measure"><span>미답변</span><meter min="0" max="67" value="1" aria-label="미답변 1"></meter><strong>1</strong></div><div class="measure"><span>답변 중</span><meter min="0" max="67" value="34" aria-label="답변 중 34"></meter><strong>34</strong></div><div class="measure"><span>해결</span><meter min="0" max="67" value="32" aria-label="해결 32"></meter><strong>32</strong></div></figure><figure class="diagram-card"><figcaption>문의 유형별 다음 조치</figcaption><pre class="diagram" hidden>flowchart TD
+ A["15분마다 새 문의 조회"] --> B["담당자가 원문과 답변 근거 확인"]
+ B --> C["확인된 안내 답변"]
+ B --> D["사람 판단 필요"]
+ D --> E["열어 두고 판단 항목 기록"]
+ C --> F["해결 증거 확인"]
+ F --> G["완료 처리"]
+ F --> H["수정이나 문의자 확인 대기"]</pre><p class="fallback">15분마다 조회하고 답변은 담당자가 처리합니다. 증거가 확인된 문의만 닫으며, 판단이 필요한 문의는 열어 둡니다.</p></figure><p>해결 근거를 다시 확인한 AI 답변 문의 5건을 닫았습니다. 미답변 1건은 비용 사실관계와 보상 결정이 남아 있습니다. 일반 미답변은 45분마다 재알림하고, 사람 판단이 필요한 건은 별도로 추적합니다. 문의 화면의 두 분류는 개발 중입니다.</p></section>
+<section id="templates"><h2>템플릿 버전 검수</h2><div class="split"><figure class="chart"><figcaption>30종의 버전 기록 · 총 120개</figcaption><div class="measure"><span>실제 생성</span><meter min="0" max="120" value="39" aria-label="실제 생성 39"></meter><strong>39</strong></div><div class="measure"><span>기존 구매 그림 재사용</span><meter min="0" max="120" value="11" aria-label="기존 구매 그림 재사용 11"></meter><strong>11</strong></div><div class="measure"><span>모의 포함</span><meter min="0" max="120" value="54" aria-label="모의 포함 54"></meter><strong>54</strong></div><div class="measure"><span>원본 적용·설계</span><meter min="0" max="120" value="16" aria-label="원본 적용·설계 16"></meter><strong>16</strong></div></figure><figure class="chart"><figcaption>칠성할매 내용 반영 · 충분히 반영된 항목</figcaption><div class="measure"><span>상세 24구역 · 기존</span><meter min="0" max="24" value="3" aria-label="상세 24구역 · 기존 3"></meter><strong>3</strong></div><div class="measure"><span>상세 24구역 · 수정본</span><meter min="0" max="24" value="18" aria-label="상세 24구역 · 수정본 18"></meter><strong>18</strong></div><div class="measure"><span>풀이 23항목 · 기존</span><meter min="0" max="24" value="2" aria-label="풀이 23항목 · 기존 2"></meter><strong>2</strong></div><div class="measure"><span>풀이 23항목 · 수정본</span><meter min="0" max="24" value="14" aria-label="풀이 23항목 · 수정본 14"></meter><strong>14</strong></div></figure></div><figure class="diagram-card"><figcaption>템플릿 버전 관리와 발행 기준</figcaption><pre class="diagram" hidden>flowchart TD
+ A["디자이너 원본 접수"] --> B["상품별 버전과 캡처 보관"]
+ B --> C["상세 설명과 결과 대조"]
+ C --> D{"독립 검수"}
+ D -->|보완| E["수정본 추가"]
+ E --> B
+ D -->|통과| F["발행 후보 확인"]</pre><p class="fallback">원본 → 버전·캡처 기록 → 상세와 결과 대조 → 독립 검수 → 발행 후보. 지적은 새 버전에서 보완합니다.</p></figure><p>칠성할매 수정본은 별도 문장 검수에서 14장 중 10장이 통과했습니다. 의견 제출 견본은 독립 검수 후 수정 중입니다.</p><p><a href="templates.html">상품 콘텐츠 요약</a> · <a href="owner.html">내부 원본·검수 목차 불러오기</a></p></section>
+<section id="release"><h2>배포 판단과 다음 확인</h2><figure class="diagram-card"><figcaption>화면 변경의 배포 판단</figcaption><pre class="diagram" hidden>flowchart TD
+ A["변경 후보"] --> B["회귀 검수"]
+ B --> C{"새 문제를 찾았는가"}
+ C -->|있음| D["배포 보류 및 재검수"]
+ C -->|없음| E["배포 준비"]
+ E --> F["운영 확인 후 상태 갱신"]</pre><p class="fallback">변경 후보는 회귀 검수 뒤 배포합니다. 아직 승인되지 않았거나 운영에서 확인하지 않은 항목은 그대로 구분합니다.</p></figure><p>오행 표의 구형 사파리 엔진 표시 오류는 검수에 통과했습니다. 이 보고서 기준으로는 배포 전입니다. 결제 흐름 수정과 문의 분류는 검수·운영 확인이 남아 있습니다.</p></section></main><script type="module">
+try {
+  const {default: mermaid} = await import("https://cdn.jsdelivr.net/npm/mermaid@11.12.2/dist/mermaid.esm.min.mjs");
+  mermaid.initialize({startOnLoad:false,securityLevel:"strict",theme:"neutral",flowchart:{htmlLabels:false}});
+  for (const [index, source] of [...document.querySelectorAll(".diagram")].entries()) {
+    try {
+      const {svg} = await mermaid.render("developer-diagram-" + index, source.textContent);
+      const stage = document.createElement("div");
+      stage.className = "diagram-stage";
+      stage.setAttribute("aria-hidden","true");
+      stage.innerHTML = svg;
+      source.replaceWith(stage);
+      stage.nextElementSibling.classList.add("visually-hidden");
+    } catch {}
+  }
+} catch {}
+</script></body></html>
